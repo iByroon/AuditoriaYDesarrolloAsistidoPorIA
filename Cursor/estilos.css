@@ -1,0 +1,177 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: #f4f6f8;
+  color: #1a1a2e;
+  line-height: 1.5;
+}
+
+.contenedor {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 3rem;
+}
+
+header h1 {
+  margin: 0 0 0.5rem;
+  font-size: 1.75rem;
+}
+
+.descripcion {
+  margin: 0;
+  color: #4a5568;
+}
+
+.descripcion code {
+  background: #e2e8f0;
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+
+.carga {
+  margin-top: 2rem;
+  padding: 1.25rem;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.etiqueta-archivo {
+  display: inline-block;
+  margin-bottom: 0.75rem;
+  font-weight: 600;
+}
+
+#archivo-csv {
+  display: block;
+  width: 100%;
+  max-width: 400px;
+}
+
+.mensaje-estado {
+  margin: 1rem 0 0;
+  min-height: 1.25rem;
+  font-size: 0.95rem;
+}
+
+.mensaje-estado.error {
+  color: #c53030;
+}
+
+.mensaje-estado.ok {
+  color: #276749;
+}
+
+.resultados {
+  margin-top: 2rem;
+}
+
+.resumen {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+}
+
+#contador-validos {
+  color: #276749;
+}
+
+#contador-invalidos {
+  color: #c53030;
+}
+
+.tabla-bloque {
+  margin-bottom: 2rem;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+.tabla-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.tabla-cabecera h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.tabla-contenedor {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.65rem 1.25rem;
+  text-align: left;
+  border-bottom: 1px solid #edf2f7;
+}
+
+thead th {
+  background: #f7fafc;
+  font-weight: 600;
+  color: #2d3748;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+tbody tr:hover {
+  background: #f7fafc;
+}
+
+.tabla-bloque:first-of-type .tabla-cabecera {
+  border-top: 3px solid #38a169;
+}
+
+.tabla-bloque:last-of-type .tabla-cabecera {
+  border-top: 3px solid #e53e3e;
+}
+
+button {
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #fff;
+  background: #3182ce;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+button:hover:not(:disabled) {
+  background: #2b6cb0;
+}
+
+button:disabled {
+  background: #a0aec0;
+  cursor: not-allowed;
+}
+
+.vacio {
+  padding: 1.25rem;
+  color: #718096;
+  font-style: italic;
+}

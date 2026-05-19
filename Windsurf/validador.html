@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Validador de Emails</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Validador de Emails</h1>
+        
+        <div class="upload-section">
+            <label for="csvFile" class="file-label">
+                <span>Seleccionar archivo socios.csv</span>
+                <input type="file" id="csvFile" accept=".csv">
+            </label>
+            <p class="hint">El archivo debe tener columnas: nombre, email</p>
+        </div>
+
+        <div class="results-section" id="resultsSection" style="display: none;">
+            <div class="table-container">
+                <div class="table-header">
+                    <h2>Emails Válidos</h2>
+                    <button id="downloadValid" class="download-btn">Descargar CSV</button>
+                </div>
+                <table id="validTable">
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Email</th>
+                        </tr>
+                    </thead>
+                    <tbody id="validBody">
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="table-container">
+                <div class="table-header">
+                    <h2>Emails Inválidos</h2>
+                    <button id="downloadInvalid" class="download-btn">Descargar CSV</button>
+                </div>
+                <table id="invalidTable">
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Email</th>
+                        </tr>
+                    </thead>
+                    <tbody id="invalidBody">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="validador.js"></script>
+</body>
+</html>

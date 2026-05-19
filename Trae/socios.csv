@@ -1,0 +1,9 @@
+nombre,email
+Juan Perez,juan@example.com
+Maria Garcia,maria.garcia@gmail.com
+Pedro Lopez,pedro@invalid
+Ana Ruiz,ana.ruiz@company.es
+Luis Gomez,luis.gomez@domain
+Marta Sanchez,marta@sanchez.org
+Invalid User,not-an-email
+Another Invalid,user@.com

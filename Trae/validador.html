@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Validador de Emails de Socios</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Validador de Emails de Socios</h1>
+        
+        <div class="upload-section">
+            <label for="csvFileInput">Cargar archivo socios.csv:</label>
+            <input type="file" id="csvFileInput" accept=".csv">
+        </div>
+
+        <div class="results-container">
+            <div class="result-box">
+                <h2>Emails Válidos</h2>
+                <button id="downloadValid" style="display:none;">Descargar Válidos (CSV)</button>
+                <div class="table-wrapper">
+                    <table id="validTable">
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Email</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="result-box">
+                <h2>Emails Inválidos</h2>
+                <button id="downloadInvalid" style="display:none;">Descargar Inválidos (CSV)</button>
+                <div class="table-wrapper">
+                    <table id="invalidTable">
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Email</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="validador.js"></script>
+</body>
+</html>

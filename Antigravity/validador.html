@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Validador de Emails de Socios</title>
+    <meta name="description" content="Valida emails desde un archivo CSV y divídelos en válidos e inválidos.">
+    <link rel="stylesheet" href="estilos.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <h1>Validador de Emails de Socios</h1>
+        
+        <div class="upload-section">
+            <label for="csvFileInput" class="file-label">
+                <span>📁 Seleccionar archivo socios.csv</span>
+                <p class="text-muted" style="font-weight: 400; margin-top: 0.5rem; font-size: 0.9rem;">El archivo debe contener columnas 'nombre' y 'email'</p>
+                <input type="file" id="csvFileInput" accept=".csv">
+            </label>
+        </div>
+
+        <div class="results-section">
+            <div class="table-container valid-container">
+                <h2>
+                    <span>✅ Emails Válidos</span>
+                    <span class="badge badge-success" id="validCount">0</span>
+                </h2>
+                <button id="downloadValidBtn" class="download-btn" disabled>📥 Descargar Válidos (CSV)</button>
+                <div class="table-scroll">
+                    <table id="validTable">
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Email</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td colspan="2" class="empty-state">No hay datos todavía</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="table-container invalid-container">
+                <h2>
+                    <span>❌ Emails Inválidos</span>
+                    <span class="badge badge-danger" id="invalidCount">0</span>
+                </h2>
+                <button id="downloadInvalidBtn" class="download-btn" disabled>📥 Descargar Inválidos (CSV)</button>
+                <div class="table-scroll">
+                    <table id="invalidTable">
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Email</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td colspan="2" class="empty-state">No hay datos todavía</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="validador.js"></script>
+</body>
+</html>

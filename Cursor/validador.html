@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Validador de emails</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <main class="contenedor">
+    <header>
+      <h1>Validador de emails</h1>
+      <p class="descripcion">
+        Carga un archivo <strong>socios.csv</strong> con las columnas
+        <code>nombre</code> y <code>email</code> para validar las direcciones.
+      </p>
+    </header>
+
+    <section class="carga">
+      <label for="archivo-csv" class="etiqueta-archivo">Seleccionar socios.csv</label>
+      <input type="file" id="archivo-csv" accept=".csv,text/csv">
+      <p id="mensaje-estado" class="mensaje-estado" aria-live="polite"></p>
+    </section>
+
+    <section class="resultados" id="resultados" hidden>
+      <div class="resumen">
+        <span id="contador-validos">0 válidos</span>
+        <span id="contador-invalidos">0 inválidos</span>
+      </div>
+
+      <div class="tabla-bloque">
+        <div class="tabla-cabecera">
+          <h2>Emails válidos</h2>
+          <button type="button" id="btn-descargar-validos" disabled>
+            Descargar CSV válidos
+          </button>
+        </div>
+        <div class="tabla-contenedor">
+          <table id="tabla-validos">
+            <thead>
+              <tr>
+                <th>Nombre</th>
+                <th>Email</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="tabla-bloque">
+        <div class="tabla-cabecera">
+          <h2>Emails inválidos</h2>
+          <button type="button" id="btn-descargar-invalidos" disabled>
+            Descargar CSV inválidos
+          </button>
+        </div>
+        <div class="tabla-contenedor">
+          <table id="tabla-invalidos">
+            <thead>
+              <tr>
+                <th>Nombre</th>
+                <th>Email</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="validador.js"></script>
+</body>
+</html>
