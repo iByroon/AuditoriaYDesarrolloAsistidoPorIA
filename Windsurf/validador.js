@@ -2,9 +2,6 @@
 let validEmails = [];
 let invalidEmails = [];
 
-// Expresión regular para validar emails
-const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-
 // Event listener para el input de archivo
 document.getElementById('csvFile').addEventListener('change', handleFileUpload);
 
@@ -60,8 +57,8 @@ function processCSV(content) {
         const nombre = columns[0].trim();
         const email = columns[1].trim();
         
-        // Validar email
-        if (emailRegex.test(email)) {
+        // Validar email usando validator.js
+        if (validator.isEmail(email)) {
             validEmails.push({ nombre, email });
         } else {
             invalidEmails.push({ nombre, email });
