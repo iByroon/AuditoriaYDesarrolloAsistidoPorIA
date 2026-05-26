@@ -1,11 +1,14 @@
 nombre,email
 Antonio García,antonio.garcia@gmail.com
-Carmen Rodríguez,carmen.rod@hotmail.com
+Carmen Rodríguez,carmen rod@hotmail.com
 Manuel Martínez,manuel.mtz@yahoo.es
 Josefa López,josefa.lopez@outlook.com
 Francisco Sánchez,francisco.sanchez@dominio
 Isabel Pérez,isabel.perez.com
-Javier Gómez,javier..gomez@gmail.com
-Dolores Martín,dolores.martin@empresa..es
+Javier Gómez,javier.gomez@gmail.com
+Dolores Martín,dolores.martin@empresa.es
 Ángel Jiménez,angel.jimenez@gmail
-Pilar Ruiz,pilar_ruiz@telefonica.net
+Pilar Ruiz, pilar_ruiz@telefonica.net 
+Espacio Interno,usuario @dominio.com
+Sin Punto,test@dominio
+Correcto,valido@punto.com

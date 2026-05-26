@@ -8,6 +8,11 @@ document.addEventListener('DOMContentLoaded', () => {
     let validData = [];
     let invalidData = [];
 
+    // Expresión regular mejorada:
+    // 1. No permite espacios.
+    // 2. Requiere al menos un punto en el dominio después de la arroba.
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
     csvFileInput.addEventListener('change', (e) => {
         const file = e.target.files[0];
         if (!file) return;
@@ -45,7 +50,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const rowData = { nombre, email };
 
-            if (validator.isEmail(email)) {
+            if (emailRegex.test(email)) {
                 validData.push(rowData);
                 addTableRow(validTableBody, rowData);
             } else {

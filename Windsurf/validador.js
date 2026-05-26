@@ -2,6 +2,12 @@
 let validEmails = [];
 let invalidEmails = [];
 
+// Expresión regular mejorada para validar emails
+// - No permite espacios
+// - Requiere @
+// - Requiere al menos un punto en el dominio después del @
+const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 // Event listener para el input de archivo
 document.getElementById('csvFile').addEventListener('change', handleFileUpload);
 
@@ -57,8 +63,8 @@ function processCSV(content) {
         const nombre = columns[0].trim();
         const email = columns[1].trim();
         
-        // Validar email usando validator.js
-        if (validator.isEmail(email)) {
+        // Validar email
+        if (emailRegex.test(email)) {
             validEmails.push({ nombre, email });
         } else {
             invalidEmails.push({ nombre, email });
