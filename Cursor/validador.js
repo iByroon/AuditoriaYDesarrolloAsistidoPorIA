@@ -1,5 +1,3 @@
-const REGEX_EMAIL = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-
 const inputArchivo = document.getElementById("archivo-csv");
 const mensajeEstado = document.getElementById("mensaje-estado");
 const seccionResultados = document.getElementById("resultados");
@@ -13,8 +11,21 @@ const btnDescargarInvalidos = document.getElementById("btn-descargar-invalidos")
 let sociosValidos = [];
 let sociosInvalidos = [];
 
+function validarDisponibilidadValidator() {
+  if (
+    typeof window.validator === "undefined" ||
+    typeof window.validator.isEmail !== "function"
+  ) {
+    throw new Error(
+      "No se pudo cargar validator.js desde la CDN. Revisa conexión o vuelve a cargar la página."
+    );
+  }
+}
+
 function esEmailValido(email) {
-  return REGEX_EMAIL.test(String(email).trim());
+  const valor = String(email).trim();
+  if (!valor) return false;
+  return window.validator.isEmail(valor);
 }
 
 function parsearLineaCSV(linea) {
@@ -196,6 +207,7 @@ function procesarArchivo(archivo) {
 
   lector.onload = (evento) => {
     try {
+      validarDisponibilidadValidator();
       const socios = parsearCSV(evento.target.result);
       const { validos, invalidos } = validarSocios(socios);
 

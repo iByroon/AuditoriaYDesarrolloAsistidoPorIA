@@ -8,9 +8,6 @@ document.addEventListener('DOMContentLoaded', () => {
     let validData = [];
     let invalidData = [];
 
-    // Expresión regular para validar emails
-    const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-
     csvFileInput.addEventListener('change', (e) => {
         const file = e.target.files[0];
         if (!file) return;
@@ -48,7 +45,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const rowData = { nombre, email };
 
-            if (emailRegex.test(email)) {
+            if (validator.isEmail(email)) {
                 validData.push(rowData);
                 addTableRow(validTableBody, rowData);
             } else {

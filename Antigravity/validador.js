@@ -14,8 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let validRecords = [];
     let invalidRecords = [];
 
-    // Expresión regular básica para validar email
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    // Usamos la librería externa validator.js para validar el email
 
     processBtn.addEventListener('click', () => {
         const file = fileInput.files[0];
@@ -65,7 +64,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const nombre = parts[0].trim();
                 const email = parts[1].trim();
 
-                const isValid = emailRegex.test(email);
+                const isValid = validator.isEmail(email);
 
                 const record = { nombre, email };
 
